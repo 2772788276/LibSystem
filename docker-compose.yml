@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: libsystem-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Iwasa250
+      MYSQL_DATABASE: libsystem
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - libsystem_mysql_data:/var/lib/mysql
+      - ./server/sql:/docker-entrypoint-initdb.d:ro
+
+  server:
+    image: node:18-alpine
+    container_name: libsystem-server
+    working_dir: /app
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: Iwasa250
+      DB_NAME: libsystem
+      JWT_SECRET: change_me_to_a_long_random_string
+      JWT_EXPIRES_IN: 7d
+      ADMIN_INIT_SECRET: change_me_to_a_long_random_string
+    volumes:
+      - ./server:/app
+    command: sh -c "npm i && npm run start"
+
+volumes:
+  libsystem_mysql_data:

@@ -1,0 +1,14 @@
+const ErrorCodes = {
+  OK: 0,
+
+  BAD_REQUEST: 40000,
+  UNAUTHORIZED: 40100,
+  FORBIDDEN: 40300,
+  NOT_FOUND: 40400,
+  CONFLICT: 40900,
+
+  DB_ERROR: 50010,
+  INTERNAL_ERROR: 50000
+};
+
+module.exports = { ErrorCodes };
